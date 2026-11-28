@@ -59,3 +59,19 @@ h2 {
 .formulario-acciones button:hover {
   background-color: #1d4f85;
 }
+
+/* Validaciones del formulario */
+.error-validacion {
+  color: #c62828;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #c62828;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,23 +1,30 @@
-# ---- Etapa 1: compilar la app Angular 21 ----
+# ---- Etapa 1: compilar Angular ----
 FROM node:22-alpine AS build
 
 WORKDIR /app
-COPY package.json package-lock.json ./
+
+COPY package*.json ./
 RUN npm ci
+
 COPY . .
+
 RUN npm run build
 
-# ---- Etapa 2: servir con el servidor SSR de Angular (Express) ----
+# ---- Etapa 2: ejecutar Angular SSR ----
 FROM node:22-alpine
 
 WORKDIR /app
+
 ENV NODE_ENV=production
+ENV PORT=4000
+
 COPY --from=build /app/dist/biblioteca-front-angular ./dist/biblioteca-front-angular
-COPY --from=build /app/package.json /app/package-lock.json ./
+COPY --from=build /app/package*.json ./
+
 RUN npm ci --omit=dev
 
 USER node
-ENV PORT=4000
+
 EXPOSE 4000
 
 CMD ["node", "dist/biblioteca-front-angular/server/server.mjs"]

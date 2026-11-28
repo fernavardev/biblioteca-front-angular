@@ -1,6 +1,6 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormsModule, NgForm } from '@angular/forms';
 import { LibroService } from '../../services/libro';
 import { Libro } from '../../models/libro';
 
@@ -12,6 +12,7 @@ import { Libro } from '../../models/libro';
 })
 export class LibroEdit implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private libroService = inject(LibroService);
 
   libro = signal<Libro | null>(null);
@@ -29,15 +30,16 @@ export class LibroEdit implements OnInit {
     });
   }
 
-  guardarCambios(): void {
+  guardarCambios(formulario: NgForm): void {
     const libroActual = this.libro();
 
-    if (!libroActual) return;
+    if (!libroActual || formulario.invalid ||
+        !Number.isInteger(libroActual.anioPublicacion)) return;
 
     this.libroService.actualizarLibro(libroActual.id, libroActual).subscribe({
       next: (libroActualizado) => {
         console.log('Libro actualizado correctamente:', libroActualizado);
-        alert('Libro editado correctamente');
+        this.router.navigate(['/libros']);
       },
       error: (error) => {
         console.error('Error al actualizar el libro:', error);

@@ -1,7 +1,9 @@
 <h2>Editar libro</h2>
 
 @if (libro(); as libroActual) {
-  <form class="formulario-libro" (ngSubmit)="guardarCambios()">
+  <form class="formulario-libro"
+        #formulario="ngForm"
+        (ngSubmit)="guardarCambios(formulario)">
 
     <div class="campo">
       <label for="titulo">Título:</label>
@@ -10,6 +12,7 @@
         id="titulo"
         name="titulo"
         [(ngModel)]="libroActual.titulo"
+        pattern=".*\S.*"
         required
       />
     </div>
@@ -21,6 +24,7 @@
         id="autor"
         name="autor"
         [(ngModel)]="libroActual.autor"
+        pattern=".*\S.*"
         required
       />
     </div>
@@ -32,8 +36,17 @@
         id="anioPublicacion"
         name="anioPublicacion"
         [(ngModel)]="libroActual.anioPublicacion"
+        #anio="ngModel"
+        min="1"
+        step="1"
         required
       />
+
+      @if (anio.invalid && anio.touched) {
+        <small class="error-validacion">
+          Ingresa un año de publicación mayor que cero.
+        </small>
+      }
     </div>
 
     <div class="campo">
@@ -43,12 +56,22 @@
         id="genero"
         name="genero"
         [(ngModel)]="libroActual.genero"
+        pattern=".*\S.*"
         required
       />
     </div>
 
+    @if (formulario.invalid) {
+      <small class="error-validacion">
+        Completa correctamente todos los campos obligatorios.
+      </small>
+    }
+
     <div class="formulario-acciones">
-      <button type="submit">Actualizar libro</button>
+      <button type="submit"
+              [disabled]="formulario.invalid || libroActual.anioPublicacion % 1 !== 0">
+        Actualizar libro
+      </button>
     </div>
 
   </form>

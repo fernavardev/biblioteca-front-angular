@@ -8,7 +8,7 @@ import { Libro } from '../models/libro';
 })
 export class LibroService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/libros';
+  private apiUrl = '/api/libros';
 
   getLibros(): Observable<Libro[]> {
     return this.http.get<Libro[]>(this.apiUrl);
