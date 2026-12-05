@@ -1,3 +1,6 @@
+﻿import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LibroList } from './libro-list';
@@ -8,7 +11,7 @@ describe('LibroList', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LibroList],
+      imports: [LibroList], providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LibroList);
